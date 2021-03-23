@@ -1,10 +1,10 @@
-Errbit currently instructs you to use an airbrake 5.x release which hasn't seen a release since 2017. It's on you to decide if you want to update to a more recent version. Airbrake (v11 by now) has added a lot of functionality since then but Errbit does not support most of it (like performance metrics and job stats). Airbrake also removed their rather sensible default settings which may results in rather spammy notifications when left unconfigured.
+Errbit currently instructs you to use an airbrake 5.x release which hasn't seen a release since 2017. It's on you to decide if you want to update to a more recent version. Airbrake (v11 by now) has added a lot of functionality since then but Errbit does not support most of it (like performance metrics and job stats). Airbrake also removed their rather sensible default settings which may result in rather spammy notifications when left unconfigured.
 
 The following is an annotated version of our airbrake config (used with Rails) which includes important settings and sensible defaults. It should serve as a starting point to make your Errbit experience as enjoyable as possible.
 
 Note that if you attempt to use the described method concerning "filter_parameter_logging" the airbrake config file should be named in a way that it is being executed after `filter_parameter_logging.rb`. Feel free to rename either or both, Rails [guarantees](https://guides.rubyonrails.org/configuring.html#using-initializer-files) that initializers will be executed in sorted order.
 
-Note: only `project_key`, `project_id` and `host` are strictly necessary but it's strongly advised to also disable unsupported features as they impact performance, spam your log AND phone to airbrake.io! Everything else is optional and can be omitted.
+Note: only `project_key`, `project_id` and `host` are strictly necessary but it's strongly advised to also disable unsupported features as they impact performance, spam your log and phone home to airbrake.io! Everything else is optional and can be omitted.
 
 ```ruby
 Airbrake.configure do |config|
