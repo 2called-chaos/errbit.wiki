@@ -89,7 +89,8 @@ Airbrake.add_filter do |notice|
   notice.ignore! if notice[:errors].any?{|error|
     error[:type] == "ActionController::BadRequest" &&
     (
-      error[:message].to_s.downcase.start_with?("invalid query parameters: non utf-8 value:")
+      error[:message].to_s.downcase.start_with?("invalid query parameters: non utf-8 value:") ||
+      error[:message].to_s.downcase.start_with?("invalid query parameters: invalid encoding for parameter")
     )
   }
 end
