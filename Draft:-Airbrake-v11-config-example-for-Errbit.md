@@ -155,3 +155,5 @@ Airbrake.add_filter do |notice|
   notice[:environment] = notice[:environment].reject{|k, v| v.blank? }.sort_by{|k, v| k.to_s }.to_h
 end
 ```
+
+Reference: https://www.rubydoc.info/gems/airbrake-ruby/Airbrake/Config
