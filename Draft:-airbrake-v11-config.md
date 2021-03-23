@@ -1,4 +1,4 @@
-Errbit currently instructs you to use an airbrake 5.x release which got last updated in 2017. It's on you to decide if you want to update to a more recent version. Since then airbrake added a lot of functionality that Errbit does not support (like performance metrics and job stats) but also removed defaults which may results in rather spammy notifications.
+Errbit currently instructs you to use an airbrake 5.x release which hasn't seen a release since 2017. It's on you to decide if you want to update to a more recent version. Airbrake (v11 by now) has added a lot of functionality since then but Errbit does not support most of it (like performance metrics and job stats). Airbrake also lost its rather sensible default settings which may results in rather spammy notifications when left unconfigured.
 
 The following is an annotated version of our airbrake config (used with Rails) which includes important settings and sensible defaults. It should serve as a starting point to make your Errbit experience as enjoyable as possible.
 
@@ -125,9 +125,6 @@ Airbrake.add_filter(PatchedAirbrakeBodyFilter.new)
 # Annotate via filter
 Airbrake.add_filter do |notice|
   ctx = notice[:context]
-
-  # remove thread from params hash, generates lots of noise
-  notice[:params].delete(:thread)
 
   # add link to user, will autolink within errbit
   # (user context was discovered by airbrake via current_user method)
