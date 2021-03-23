@@ -135,7 +135,7 @@ Airbrake.add_filter do |notice|
 
   # add headers to environment
   if headers = ctx[:headers]
-    headers.each do |k,v|
+    headers.each do |k, v|
       nk = k.to_s.gsub(".", "_").upcase
       next if AIRBRAKE_IGNORE_ENV.include?(nk)
       notice[:environment][nk] = v.to_s
@@ -144,7 +144,7 @@ Airbrake.add_filter do |notice|
 
   # add request env to environment
   if env = notice.stash[:rack_request]&.env
-    env.each do |k,v|
+    env.each do |k, v|
       nk = k.to_s.gsub(".", "_").upcase
       next if AIRBRAKE_IGNORE_ENV.include?(nk)
       notice[:environment][nk] = v.to_s
@@ -152,6 +152,6 @@ Airbrake.add_filter do |notice|
   end
 
   # cleanup env hash (remove blank values, sort by key)
-  notice[:environment] = notice[:environment].reject{|k,v| v.blank? }.sort_by{|k, v| k.to_s }.to_h
+  notice[:environment] = notice[:environment].reject{|k, v| v.blank? }.sort_by{|k, v| k.to_s }.to_h
 end
 ```
